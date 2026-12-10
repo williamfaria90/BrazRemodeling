@@ -61,8 +61,11 @@ document.getElementById('quoteForm').addEventListener('submit', (e) => {
     list = current === 'all' ? data : data.filter((d) => d.cat === current);
     G.innerHTML = list.map((d, i) => `
       <button class="gitem" data-i="${i}" style="animation-delay:${Math.min(i, 8) * 0.05}s" aria-label="Open ${esc(d.title || label(d.cat))}">
-        <img src="${esc(d.src)}" alt="${esc(d.title || label(d.cat))}" loading="lazy" />
-        ${d.before ? '<span class="gitem__ba">Before / After</span>' : ''}
+        ${d.video && !d.src
+          ? `<video src="${esc(d.video)}#t=0.5" muted playsinline preload="metadata"></video>`
+          : `<img src="${esc(d.src)}" alt="${esc(d.title || label(d.cat))}" loading="lazy" />`}
+        ${d.before ? '<span class="gitem__ba">Before / After</span>' : d.video ? '<span class="gitem__ba">▶ Video</span>' : ''}
+        ${d.video ? '<span class="gitem__play" aria-hidden="true"></span>' : ''}
         <span class="gitem__cap"><small>${esc(label(d.cat))}</small>${esc(d.title || '')}</span>
       </button>`).join('');
     E.hidden = list.length > 0;
@@ -82,7 +85,9 @@ document.getElementById('quoteForm').addEventListener('submit', (e) => {
   let idx = 0, sx = null;
   const show = () => {
     const d = list[idx]; if (!d) return;
-    st.innerHTML = d.before
+    st.innerHTML = d.video
+      ? `<video src="${esc(d.video)}" ${d.src ? `poster="${esc(d.src)}"` : ''} controls autoplay playsinline class="lb__video"></video>`
+      : d.before
       ? `<div class="ba"><img src="${esc(d.src)}" alt="After" /><div class="ba__before"><img src="${esc(d.before)}" alt="Before" /></div>
          <span class="ba__line"></span><span class="ba__tag ba__tag--b">Before</span><span class="ba__tag ba__tag--a">After</span>
          <input type="range" min="0" max="100" value="50" aria-label="Compare before and after" /></div>`
@@ -95,7 +100,7 @@ document.getElementById('quoteForm').addEventListener('submit', (e) => {
     });
   };
   const open = (i) => { idx = i; show(); lb.hidden = false; document.body.style.overflow = 'hidden'; };
-  const close = () => { lb.hidden = true; document.body.style.overflow = ''; };
+  const close = () => { st.innerHTML = ''; lb.hidden = true; document.body.style.overflow = ''; };
   const step = (n) => { idx = (idx + n + list.length) % list.length; show(); };
   G.addEventListener('click', (e) => { const b = e.target.closest('.gitem'); if (b) open(+b.dataset.i); });
   document.getElementById('lbClose').onclick = close;
