@@ -60,7 +60,7 @@ document.getElementById('quoteForm').addEventListener('submit', (e) => {
   const render = () => {
     list = current === 'all' ? data : data.filter((d) => d.cat === current);
     G.innerHTML = list.map((d, i) => `
-      <button class="gitem" data-i="${i}" style="animation-delay:${Math.min(i, 8) * 0.05}s" aria-label="Open ${esc(d.title || label(d.cat))}">
+      <button class="gitem${d.wide ? ' gitem--wide' : ''}" data-i="${i}" style="animation-delay:${Math.min(i, 8) * 0.05}s" aria-label="Open ${esc(d.title || label(d.cat))}">
         ${d.video && !d.src
           ? `<video src="${esc(d.video)}#t=0.5" muted playsinline preload="metadata"></video>`
           : `<img src="${esc(d.src)}" alt="${esc(d.title || label(d.cat))}" loading="lazy" />`}
