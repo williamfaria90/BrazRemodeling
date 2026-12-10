@@ -256,6 +256,24 @@ a { color: inherit; text-decoration: none; }
 .why__item h3 { font-family: var(--head); color: #fff; font-size: 1.12rem; margin-bottom: 10px; }
 .why__item p { color: var(--muted); font-size: .95rem; }
 
+
+/* ---------- Reviews ---------- */
+#reviews { padding-top: 40px; }
+.reviews {
+  text-align: center; max-width: 860px; margin: 0 auto; padding: 60px 40px;
+  border-radius: 26px; border: 1px solid rgba(212,166,58,.3);
+  background: radial-gradient(ellipse at 50% 0%, rgba(212,166,58,.14), transparent 65%), #0d0d0d;
+  box-shadow: 0 40px 80px -40px rgba(0,0,0,.9);
+}
+.reviews__stars {
+  font-size: 2.4rem; letter-spacing: .18em; margin-bottom: 14px;
+  background: var(--gold-grad); -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 4px 16px rgba(212,166,58,.45));
+}
+.reviews .section__lead { max-width: 600px; margin: 16px auto 32px; }
+.reviews__actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 14px; }
+@media (max-width: 560px) { .reviews { padding: 44px 22px; } .reviews__actions .btn { width: 100%; } }
+
 /* ---------- Process ---------- */
 .process { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; counter-reset: none; position: relative; }
 .process::before {
