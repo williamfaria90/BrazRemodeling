@@ -41,4 +41,78 @@ document.getElementById('quoteForm').addEventListener('submit', (e) => {
   window.location.href = `sms:+12679049949${sep}body=${encodeURIComponent(msg)}`;
 });
 
+
+// ===== Gallery =====
+(() => {
+  const data = window.GALLERY || [], cats = window.GALLERY_CATEGORIES || [];
+  const F = document.getElementById('gFilters'), G = document.getElementById('gGrid');
+  const E = document.getElementById('gEmpty'), ET = document.getElementById('gEmptyText');
+  if (!F) return;
+  const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const label = (id) => (cats.find((c) => c.id === id) || {}).label || '';
+  let current = 'all', list = [];
+
+  F.innerHTML = cats.map((c) => {
+    const n = c.id === 'all' ? data.length : data.filter((d) => d.cat === c.id).length;
+    return `<button class="gfilter${c.id === 'all' ? ' active' : ''}" role="tab" data-cat="${c.id}">${esc(c.label)}${n ? ` <span>${n}</span>` : ''}</button>`;
+  }).join('');
+
+  const render = () => {
+    list = current === 'all' ? data : data.filter((d) => d.cat === current);
+    G.innerHTML = list.map((d, i) => `
+      <button class="gitem" data-i="${i}" style="animation-delay:${Math.min(i, 8) * 0.05}s" aria-label="Open ${esc(d.title || label(d.cat))}">
+        <img src="${esc(d.src)}" alt="${esc(d.title || label(d.cat))}" loading="lazy" />
+        ${d.before ? '<span class="gitem__ba">Before / After</span>' : ''}
+        <span class="gitem__cap"><small>${esc(label(d.cat))}</small>${esc(d.title || '')}</span>
+      </button>`).join('');
+    E.hidden = list.length > 0;
+    if (!list.length) ET.textContent = current === 'all'
+      ? "We're adding photos of our latest work. Want to see examples now? Call or text us."
+      : `Photos of our ${label(current).toLowerCase()} projects are coming soon. Want to see examples now? Call or text us.`;
+  };
+
+  F.addEventListener('click', (e) => {
+    const b = e.target.closest('.gfilter'); if (!b) return;
+    F.querySelectorAll('.gfilter').forEach((x) => x.classList.toggle('active', x === b));
+    current = b.dataset.cat; render();
+  });
+
+  // Lightbox
+  const lb = document.getElementById('lb'), st = document.getElementById('lbStage'), cap = document.getElementById('lbCap');
+  let idx = 0, sx = null;
+  const show = () => {
+    const d = list[idx]; if (!d) return;
+    st.innerHTML = d.before
+      ? `<div class="ba"><img src="${esc(d.src)}" alt="After" /><div class="ba__before"><img src="${esc(d.before)}" alt="Before" /></div>
+         <span class="ba__line"></span><span class="ba__tag ba__tag--b">Before</span><span class="ba__tag ba__tag--a">After</span>
+         <input type="range" min="0" max="100" value="50" aria-label="Compare before and after" /></div>`
+      : `<img src="${esc(d.src)}" alt="${esc(d.title || label(d.cat))}" />`;
+    cap.innerHTML = `<small>${esc(label(d.cat))}</small>${esc(d.title || '')}`;
+    const r = st.querySelector('input');
+    if (r) r.addEventListener('input', () => {
+      st.querySelector('.ba__before').style.clipPath = `inset(0 ${100 - r.value}% 0 0)`;
+      st.querySelector('.ba__line').style.left = r.value + '%';
+    });
+  };
+  const open = (i) => { idx = i; show(); lb.hidden = false; document.body.style.overflow = 'hidden'; };
+  const close = () => { lb.hidden = true; document.body.style.overflow = ''; };
+  const step = (n) => { idx = (idx + n + list.length) % list.length; show(); };
+  G.addEventListener('click', (e) => { const b = e.target.closest('.gitem'); if (b) open(+b.dataset.i); });
+  document.getElementById('lbClose').onclick = close;
+  document.getElementById('lbPrev').onclick = () => step(-1);
+  document.getElementById('lbNext').onclick = () => step(1);
+  lb.addEventListener('click', (e) => { if (e.target === lb) close(); });
+  document.addEventListener('keydown', (e) => {
+    if (lb.hidden) return;
+    if (e.key === 'Escape') close(); if (e.key === 'ArrowLeft') step(-1); if (e.key === 'ArrowRight') step(1);
+  });
+  lb.addEventListener('touchstart', (e) => { if (!e.target.closest('.ba')) sx = e.touches[0].clientX; }, { passive: true });
+  lb.addEventListener('touchend', (e) => {
+    if (sx === null) return; const dx = e.changedTouches[0].clientX - sx; sx = null;
+    if (Math.abs(dx) > 50) step(dx < 0 ? 1 : -1);
+  });
+
+  render();
+})();
+
 document.getElementById('year').textContent = new Date().getFullYear();
