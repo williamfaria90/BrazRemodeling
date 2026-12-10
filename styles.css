@@ -17,7 +17,7 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; scroll-padding-top: 84px; overflow-x: clip; }
+html { scroll-behavior: smooth; scroll-padding-top: 110px; overflow-x: clip; }
 main { overflow-x: clip; }
 body {
   background: var(--black);
@@ -91,21 +91,24 @@ a { color: inherit; text-decoration: none; }
   border-bottom: 1px solid transparent;
   padding: 14px 0;
 }
+.header.scrolled .brand__name { font-size: 2rem; }
+.header.scrolled .brand__sub { font-size: .8rem; }
 .header.scrolled {
   background: rgba(7,7,7,.85);
   backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
   border-color: var(--line); padding: 8px 0;
 }
 .header__inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-.brand { display: flex; align-items: center; gap: 12px; }
-.brand__mark { width: 52px; height: auto; }
+.brand { display: flex; align-items: center; gap: 16px; }
+.brand__mark { width: 84px; height: auto; transition: width .3s; filter: drop-shadow(0 4px 14px rgba(212,166,58,.35)); }
+.header.scrolled .brand__mark { width: 66px; }
 .brand__text { display: flex; flex-direction: column; line-height: 1; }
 .brand__name {
-  font-family: var(--head); font-weight: 900; font-size: 1.55rem; letter-spacing: .04em;
+  font-family: var(--head); font-weight: 900; font-size: 2.4rem; letter-spacing: .04em; transition: font-size .3s;
   background: var(--silver-grad); -webkit-background-clip: text; background-clip: text; color: transparent;
 }
 .brand__sub {
-  font-family: var(--head); font-weight: 700; font-size: .62rem; letter-spacing: .34em; margin-top: 4px;
+  font-family: var(--head); font-weight: 700; font-size: .92rem; letter-spacing: .36em; margin-top: 6px; transition: font-size .3s;
   background: var(--gold-grad); -webkit-background-clip: text; background-clip: text; color: transparent;
 }
 .nav { display: flex; gap: 34px; }
@@ -133,7 +136,7 @@ a { color: inherit; text-decoration: none; }
 /* ---------- Hero ---------- */
 .hero {
   position: relative; min-height: 100vh; display: flex; align-items: center;
-  padding: 140px 0 90px; overflow: hidden;
+  padding: 170px 0 90px; overflow: hidden;
   background:
     radial-gradient(ellipse 70% 60% at 85% 40%, rgba(212,166,58,.13), transparent 60%),
     radial-gradient(ellipse 50% 50% at 10% 90%, rgba(255,255,255,.05), transparent 60%),
@@ -311,7 +314,7 @@ a.contact__line:hover { border-color: var(--gold); }
 /* ---------- Footer ---------- */
 .footer { padding: 70px 0 40px; background: #050505; border-top: 1px solid var(--line); text-align: center; }
 .footer__inner { display: grid; justify-items: center; gap: 14px; }
-.footer__logo { width: 240px; }
+.footer__logo { width: 380px; max-width: 85vw; }
 .footer__tag { font-family: var(--head); letter-spacing: .18em; text-transform: uppercase; font-size: .78rem; color: #cfcfcf; }
 .footer__nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 24px; margin: 14px 0; }
 .footer__nav a { color: var(--muted); font-size: .92rem; }
@@ -360,7 +363,11 @@ a.contact__line:hover { border-color: var(--gold); }
   .nav a { font-size: 1.2rem; padding: 14px 0; border-bottom: 1px solid var(--line); }
   .menu-open .nav { transform: none; }
   .menu-toggle { z-index: 2; }
-  .hero { padding-top: 120px; min-height: auto; }
+  .hero { padding-top: 140px; min-height: auto; }
+  .brand__mark { width: 66px; }
+  .header.scrolled .brand__mark { width: 56px; }
+  .brand__name { font-size: 1.9rem; }
+  .brand__sub { font-size: .74rem; }
   .hero__inner { grid-template-columns: 1fr; gap: 50px; }
   .hero__visual { justify-self: center; max-width: 340px; }
   .hero__badge { left: -16px; }
@@ -375,7 +382,9 @@ a.contact__line:hover { border-color: var(--gold); }
   .why__item { border-right: 0; border-bottom: 1px solid var(--line); }
   .form { padding: 26px 20px; }
   .form__row { grid-template-columns: 1fr; }
-  .brand__mark { width: 44px; }
-  .brand__name { font-size: 1.3rem; }
+  .brand__mark { width: 58px; }
+  .header.scrolled .brand__mark { width: 50px; }
+  .brand__name { font-size: 1.7rem; }
+  .brand__sub { font-size: .66rem; letter-spacing: .3em; }
   .hero__actions .btn { flex: 1; }
 }
