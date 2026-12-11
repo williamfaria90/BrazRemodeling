@@ -50,7 +50,8 @@ document.getElementById('quoteForm').addEventListener('submit', (e) => {
   if (!F) return;
   const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const label = (id) => (cats.find((c) => c.id === id) || {}).label || '';
-  let current = 'all', list = [];
+  let current = 'all', list = [], shown = 9;
+  const MW = document.getElementById('gMoreWrap');
 
   F.innerHTML = cats.map((c) => {
     const n = c.id === 'all' ? data.length : data.filter((d) => d.cat === c.id).length;
@@ -59,8 +60,8 @@ document.getElementById('quoteForm').addEventListener('submit', (e) => {
 
   const render = () => {
     list = current === 'all' ? data : data.filter((d) => d.cat === current);
-    G.innerHTML = list.map((d, i) => `
-      <button class="gitem${d.wide ? ' gitem--wide' : ''}" data-i="${i}" style="animation-delay:${Math.min(i, 8) * 0.05}s" aria-label="Open ${esc(d.title || label(d.cat))}">
+    G.innerHTML = list.slice(0, shown).map((d, i) => `
+      <button class="gitem${d.wide ? ' gitem--wide' : ''}${d.video ? ' gitem--video' : ''}" data-i="${i}" style="animation-delay:${Math.min(i, 8) * 0.05}s" aria-label="Open ${esc(d.title || label(d.cat))}">
         ${d.video && !d.src
           ? `<video src="${esc(d.video)}#t=0.5" muted playsinline preload="metadata"></video>`
           : `<img src="${esc(d.src)}" alt="${esc(d.title || label(d.cat))}" loading="lazy" />`}
@@ -69,6 +70,7 @@ document.getElementById('quoteForm').addEventListener('submit', (e) => {
         <span class="gitem__cap"><small>${esc(label(d.cat))}</small>${esc(d.title || '')}</span>
       </button>`).join('');
     E.hidden = list.length > 0;
+    MW.hidden = list.length <= shown;
     if (!list.length) ET.textContent = current === 'all'
       ? "We're adding photos of our latest work. Want to see examples now? Call or text us."
       : `Photos of our ${label(current).toLowerCase()} projects are coming soon. Want to see examples now? Call or text us.`;
@@ -77,7 +79,7 @@ document.getElementById('quoteForm').addEventListener('submit', (e) => {
   F.addEventListener('click', (e) => {
     const b = e.target.closest('.gfilter'); if (!b) return;
     F.querySelectorAll('.gfilter').forEach((x) => x.classList.toggle('active', x === b));
-    current = b.dataset.cat; render();
+    current = b.dataset.cat; shown = 9; render();
   });
 
   // Lightbox
@@ -117,6 +119,7 @@ document.getElementById('quoteForm').addEventListener('submit', (e) => {
     if (Math.abs(dx) > 50) step(dx < 0 ? 1 : -1);
   });
 
+  document.getElementById('gMore').addEventListener('click', () => { shown += 9; render(); });
   render();
 })();
 
