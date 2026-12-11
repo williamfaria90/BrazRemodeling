@@ -25,7 +25,7 @@ window.GALLERY = [
   { src: 'images/gallery/bath04.jpg', wide: true, project: 'bath04', cat: 'bathrooms', title: 'Spa bathroom with freestanding tub' },
 
   // ---- Job 7: Fireplace tile surround ----
-  { src: 'images/gallery/fireplace01.jpg?v=2', wide: true, project: 'fireplace01', cat: 'fireplaces', title: 'Fireplace tile surround – front & side views' },
+  { src: 'images/gallery/fireplace01.jpg?v=3', wide: true, project: 'fireplace01', cat: 'fireplaces', title: 'Fireplace tile surround – front & side views' },
 
   // ---- Job 6: Master bathroom – double walk-in shower ----
   { src: 'images/gallery/bath03-before-after.jpg', wide: true, project: 'bath03', cat: 'bathrooms', title: 'Master bathroom – before & after' },
