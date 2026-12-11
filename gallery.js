@@ -8,6 +8,12 @@
 // { src: 'images/gallery/bath-01.jpg', cat: 'bathrooms', title: 'Walk-in shower – Sarasota' },
 // { src: 'images/gallery/kit-01-after.jpg', before: 'images/gallery/kit-01-before.jpg', cat: 'kitchens', title: 'Kitchen remodel' },
 window.GALLERY = [
+  // ---- Job 3: Bathroom – tub-to-shower conversion ----
+  { src: 'images/gallery/bath01-before-during-after.jpg', wide: true, cat: 'bathrooms', title: 'Bathroom remodel – before, during & after' },
+  { src: 'images/gallery/bath01-after.jpg', before: 'images/gallery/bath01-before-aligned.jpg', cat: 'bathrooms', title: 'Tub-to-shower conversion – drag to compare' },
+  { video: 'videos/bath01.mp4', src: 'images/gallery/bath01-video-poster.jpg', cat: 'bathrooms', title: 'Bathroom remodel – video walkthrough' },
+  { src: 'images/gallery/bath01-during.jpg', cat: 'bathrooms', title: 'Waterproofing, built-in niches & shower floor tile' },
+
   // ---- Job 1: Kitchen & flooring remodel ----
   { src: 'images/gallery/kitchen01-before-during-after.jpg', wide: true, cat: 'kitchens', title: 'Kitchen & flooring remodel – before, during & after' },
   { video: 'videos/kitchen01-after.mp4?v=2', src: 'images/gallery/kitchen01-video-poster.jpg', cat: 'kitchens', title: 'Kitchen & flooring remodel – video walkthrough' },
