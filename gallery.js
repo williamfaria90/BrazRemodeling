@@ -54,17 +54,18 @@ window.GALLERY = [
 
 // Projects (newest first). Each photo/video above points to one with  project: 'id'
 window.GALLERY_PROJECTS = [
-  { id: 'backsplash04', cat: 'backsplash', title: 'Mosaic Tile Backsplash', desc: 'Vertical linear mosaic in glass and stone tones behind the cooktop, with under-cabinet lighting and outlet strips for a clean, uninterrupted wall.' },
-  { id: 'backsplash03', cat: 'backsplash', title: 'Glass Tile Backsplash', desc: 'Aqua glass subway tile from countertop to ceiling around the window and range hood, paired with white countertops and wood shaker cabinets.' },
-  { id: 'backsplash02', cat: 'backsplash', title: 'Subway Tile Backsplash', desc: 'Classic white beveled subway tile running up behind a glass chimney hood, with clean cuts around outlets and cabinets.' },
-  { id: 'backsplash01', cat: 'backsplash', title: 'Herringbone Kitchen Backsplash', desc: 'Glossy white herringbone tile from countertop to ceiling, with rustic floating wood shelves on black brackets.' },
+  // Display order = order below (best first)
+  { id: 'bath03',     cat: 'bathrooms', title: 'Master Bathroom – Double Walk-in Shower', desc: 'Garden tub and framed shower replaced by a double walk-in shower: large-format marble-look tile, hex mosaic floor, built-in bench, two rain showers and brushed gold fixtures.' },
+  { id: 'kitchen01',  cat: 'kitchens',  title: 'Kitchen & Flooring Remodel', desc: 'Subfloor rebuilt, new wood-look flooring, white shaker cabinets, stainless appliances and tile backsplash.' },
+  { id: 'closet01',   cat: 'closets',   title: 'Custom Walk-in Pantry',      desc: 'Built-in shelving, black base cabinets with brass hardware, a new countertop and a patterned tile backsplash.' },
+  { id: 'bath01',     cat: 'bathrooms', title: 'Tub-to-Shower Conversion',   desc: 'Old tub removed, full waterproofing, built-in niches, scallop tile walls, rain shower and sliding glass door.' },
   { id: 'bath04',     cat: 'bathrooms', title: 'Spa Bathroom – Freestanding Tub', desc: 'Pink herringbone feature wall, marble-look porcelain walls and floor, freestanding soaking tub with floor-mounted black faucet, LED-lit niche and black towel warmer.' },
   { id: 'fireplace01', cat: 'fireplaces', title: 'Fireplace Tile Surround', desc: 'Fireplace surround finished in arabesque glass mosaic tile with a metallic accent, a new electric fireplace insert and clean, finished edges.' },
-  { id: 'bath03',     cat: 'bathrooms', title: 'Master Bathroom – Double Walk-in Shower', desc: 'Garden tub and framed shower replaced by a double walk-in shower: large-format marble-look tile, hex mosaic floor, built-in bench, two rain showers and brushed gold fixtures.' },
-  { id: 'closet01',   cat: 'closets',   title: 'Custom Walk-in Pantry',      desc: 'Built-in shelving, black base cabinets with brass hardware, a new countertop and a patterned tile backsplash.' },
   { id: 'bath02',     cat: 'bathrooms', title: 'Bathroom Remodel',           desc: 'New shower with sliding glass door and pebble floor, wall panels, new vanity and LED mirror.' },
-  { id: 'bath01',     cat: 'bathrooms', title: 'Tub-to-Shower Conversion',   desc: 'Old tub removed, full waterproofing, built-in niches, scallop tile walls, rain shower and sliding glass door.' },
-  { id: 'kitchen01',  cat: 'kitchens',  title: 'Kitchen & Flooring Remodel', desc: 'Subfloor rebuilt, new wood-look flooring, white shaker cabinets, stainless appliances and tile backsplash.' },
+  { id: 'backsplash04', cat: 'backsplash', title: 'Mosaic Tile Backsplash', desc: 'Vertical linear mosaic in glass and stone tones behind the cooktop, with under-cabinet lighting and outlet strips for a clean, uninterrupted wall.' },
+  { id: 'backsplash03', cat: 'backsplash', title: 'Glass Tile Backsplash', desc: 'Aqua glass subway tile from countertop to ceiling around the window and range hood, paired with white countertops and wood shaker cabinets.' },
+  { id: 'backsplash01', cat: 'backsplash', title: 'Herringbone Kitchen Backsplash', desc: 'Glossy white herringbone tile from countertop to ceiling, with rustic floating wood shelves on black brackets.' },
+  { id: 'backsplash02', cat: 'backsplash', title: 'Subway Tile Backsplash', desc: 'Classic white beveled subway tile running up behind a glass chimney hood, with clean cuts around outlets and cabinets.' },
   { id: 'painting01', cat: 'drywall',   title: 'Interior Painting',          desc: 'Interior painting with floors, stairs and railings fully protected from start to finish.' },
 ];
 
@@ -72,11 +73,11 @@ window.GALLERY_CATEGORIES = [
   { id: 'all',        label: 'All' },
   { id: 'bathrooms',  label: 'Bathrooms' },
   { id: 'kitchens',   label: 'Kitchens' },
-  { id: 'flooring',   label: 'Tile & Flooring' },
-  { id: 'backsplash', label: 'Backsplash' },
-  { id: 'trim',       label: 'Trim & Doors' },
   { id: 'closets',    label: 'Closets & Built-ins' },
-  { id: 'drywall',    label: 'Drywall & Painting' },
-  { id: 'outdoor',    label: 'Outdoor Living' },
   { id: 'fireplaces', label: 'Fireplaces' },
+  { id: 'backsplash', label: 'Backsplash' },
+  { id: 'drywall',    label: 'Drywall & Painting' },
+  { id: 'flooring',   label: 'Tile & Flooring' },
+  { id: 'trim',       label: 'Trim & Doors' },
+  { id: 'outdoor',    label: 'Outdoor Living' },
 ];

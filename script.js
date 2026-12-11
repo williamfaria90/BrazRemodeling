@@ -56,7 +56,7 @@ document.getElementById('quoteForm').addEventListener('submit', (e) => {
   const projOf = (d) => projects.find((p) => p.id === d.project) || { id: '_' + (d.project || 'other'), cat: d.cat, title: label(d.cat), desc: '' };
   const countProj = (cat) => projects.filter((p) => cat === 'all' || p.cat === cat).filter((p) => data.some((d) => d.project === p.id)).length;
 
-  F.innerHTML = cats.map((c) => {
+  F.innerHTML = cats.filter((c) => c.id === 'all' || countProj(c.id) > 0).map((c) => {
     const n = countProj(c.id);
     return `<button class="gfilter${c.id === 'all' ? ' active' : ''}" role="tab" data-cat="${c.id}">${esc(c.label)}${n ? ` <span>${n}</span>` : ''}</button>`;
   }).join('');
@@ -91,6 +91,8 @@ document.getElementById('quoteForm').addEventListener('submit', (e) => {
     const items = current === 'all' ? data : data.filter((d) => d.cat === current);
     const groups = [];
     items.forEach((d) => { const p = projOf(d); let g = groups.find((x) => x.p.id === p.id); if (!g) groups.push(g = { p, items: [] }); g.items.push(d); });
+    const rank = (g) => { const i = projects.findIndex((p) => p.id === g.p.id); return i < 0 ? 999 : i; };
+    groups.sort((x, y) => rank(x) - rank(y));
     const vis = groups.slice(0, shown);
     list = vis.flatMap((g) => g.items);
     let k = 0;
