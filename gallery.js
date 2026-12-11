@@ -9,6 +9,9 @@
 // { src: 'images/gallery/bath-01.jpg', cat: 'bathrooms', title: 'Walk-in shower – Sarasota' },
 // { src: 'images/gallery/kit-01-after.jpg', before: 'images/gallery/kit-01-before.jpg', cat: 'kitchens', title: 'Kitchen remodel' },
 window.GALLERY = [
+  // ---- Job 10: Subway tile backsplash ----
+  { src: 'images/gallery/backsplash02.jpg', wide: true, project: 'backsplash02', cat: 'backsplash', title: 'Subway tile backsplash' },
+
   // ---- Job 9: Herringbone kitchen backsplash ----
   { src: 'images/gallery/backsplash01.jpg', wide: true, project: 'backsplash01', cat: 'backsplash', title: 'Herringbone kitchen backsplash' },
 
@@ -45,6 +48,7 @@ window.GALLERY = [
 
 // Projects (newest first). Each photo/video above points to one with  project: 'id'
 window.GALLERY_PROJECTS = [
+  { id: 'backsplash02', cat: 'backsplash', title: 'Subway Tile Backsplash', desc: 'Classic white beveled subway tile running up behind a glass chimney hood, with clean cuts around outlets and cabinets.' },
   { id: 'backsplash01', cat: 'backsplash', title: 'Herringbone Kitchen Backsplash', desc: 'Glossy white herringbone tile from countertop to ceiling, with rustic floating wood shelves on black brackets.' },
   { id: 'bath04',     cat: 'bathrooms', title: 'Spa Bathroom – Freestanding Tub', desc: 'Pink herringbone feature wall, marble-look porcelain walls and floor, freestanding soaking tub with floor-mounted black faucet, LED-lit niche and black towel warmer.' },
   { id: 'fireplace01', cat: 'fireplaces', title: 'Fireplace Tile Surround', desc: 'Fireplace surround finished in arabesque glass mosaic tile with a metallic accent, a new electric fireplace insert and clean, finished edges.' },
