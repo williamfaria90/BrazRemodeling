@@ -9,6 +9,9 @@
 // { src: 'images/gallery/bath-01.jpg', cat: 'bathrooms', title: 'Walk-in shower – Sarasota' },
 // { src: 'images/gallery/kit-01-after.jpg', before: 'images/gallery/kit-01-before.jpg', cat: 'kitchens', title: 'Kitchen remodel' },
 window.GALLERY = [
+  // ---- Job 12: Mosaic tile backsplash ----
+  { src: 'images/gallery/backsplash04.jpg', wide: true, project: 'backsplash04', cat: 'backsplash', title: 'Mosaic tile backsplash' },
+
   // ---- Job 11: Glass tile backsplash ----
   { src: 'images/gallery/backsplash03.jpg', wide: true, project: 'backsplash03', cat: 'backsplash', title: 'Glass tile backsplash' },
 
@@ -51,6 +54,7 @@ window.GALLERY = [
 
 // Projects (newest first). Each photo/video above points to one with  project: 'id'
 window.GALLERY_PROJECTS = [
+  { id: 'backsplash04', cat: 'backsplash', title: 'Mosaic Tile Backsplash', desc: 'Vertical linear mosaic in glass and stone tones behind the cooktop, with under-cabinet lighting and outlet strips for a clean, uninterrupted wall.' },
   { id: 'backsplash03', cat: 'backsplash', title: 'Glass Tile Backsplash', desc: 'Aqua glass subway tile from countertop to ceiling around the window and range hood, paired with white countertops and wood shaker cabinets.' },
   { id: 'backsplash02', cat: 'backsplash', title: 'Subway Tile Backsplash', desc: 'Classic white beveled subway tile running up behind a glass chimney hood, with clean cuts around outlets and cabinets.' },
   { id: 'backsplash01', cat: 'backsplash', title: 'Herringbone Kitchen Backsplash', desc: 'Glossy white herringbone tile from countertop to ceiling, with rustic floating wood shelves on black brackets.' },
