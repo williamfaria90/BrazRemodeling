@@ -50,28 +50,52 @@ document.getElementById('quoteForm').addEventListener('submit', (e) => {
   if (!F) return;
   const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const label = (id) => (cats.find((c) => c.id === id) || {}).label || '';
-  let current = 'all', list = [], shown = 9;
+  const projects = window.GALLERY_PROJECTS || [];
+  let current = 'all', list = [], shown = 3;
   const MW = document.getElementById('gMoreWrap');
+  const projOf = (d) => projects.find((p) => p.id === d.project) || { id: '_' + (d.project || 'other'), cat: d.cat, title: label(d.cat), desc: '' };
+  const countProj = (cat) => projects.filter((p) => cat === 'all' || p.cat === cat).filter((p) => data.some((d) => d.project === p.id)).length;
 
   F.innerHTML = cats.map((c) => {
-    const n = c.id === 'all' ? data.length : data.filter((d) => d.cat === c.id).length;
+    const n = countProj(c.id);
     return `<button class="gfilter${c.id === 'all' ? ' active' : ''}" role="tab" data-cat="${c.id}">${esc(c.label)}${n ? ` <span>${n}</span>` : ''}</button>`;
   }).join('');
 
-  const render = () => {
-    list = current === 'all' ? data : data.filter((d) => d.cat === current);
-    G.innerHTML = list.slice(0, shown).map((d, i) => `
-      <button class="gitem${d.wide ? ' gitem--wide' : ''}${d.video ? ' gitem--video' : ''}" data-i="${i}" style="animation-delay:${Math.min(i, 8) * 0.05}s" aria-label="Open ${esc(d.title || label(d.cat))}">
+  const tile = (d, i) => `
+      <button class="gitem${d.wide ? ' gitem--wide' : ''}${d.video ? ' gitem--video' : ''}" data-i="${i}" aria-label="Open ${esc(d.title || label(d.cat))}">
         ${d.video && !d.src
           ? `<video src="${esc(d.video)}#t=0.5" muted playsinline preload="metadata"></video>`
           : `<img src="${esc(d.src)}" alt="${esc(d.title || label(d.cat))}" loading="lazy" />`}
         ${d.before ? '<span class="gitem__ba">Before / After</span>' : d.video ? '<span class="gitem__ba">▶ Video</span>' : ''}
         ${d.video ? '<span class="gitem__play" aria-hidden="true"></span>' : ''}
-        <span class="gitem__cap"><small>${esc(label(d.cat))}</small>${esc(d.title || '')}</span>
-      </button>`).join('');
-    E.hidden = list.length > 0;
-    MW.hidden = list.length <= shown;
-    if (!list.length) ET.textContent = current === 'all'
+        <span class="gitem__cap">${esc(d.title || '')}</span>
+      </button>`;
+
+  const render = () => {
+    const items = current === 'all' ? data : data.filter((d) => d.cat === current);
+    const groups = [];
+    items.forEach((d) => { const p = projOf(d); let g = groups.find((x) => x.p.id === p.id); if (!g) groups.push(g = { p, items: [] }); g.items.push(d); });
+    const vis = groups.slice(0, shown);
+    list = vis.flatMap((g) => g.items);
+    let k = 0;
+    G.innerHTML = vis.map((g) => {
+      const nv = g.items.filter((d) => d.video).length, np = g.items.length - nv;
+      const meta = [np ? `${np} photo${np > 1 ? 's' : ''}` : '', nv ? `${nv} video${nv > 1 ? 's' : ''}` : ''].filter(Boolean).join(' · ');
+      return `<article class="gproj">
+        <header class="gproj__head">
+          <div>
+            <span class="gproj__cat">${esc(label(g.p.cat))}</span>
+            <h3>${esc(g.p.title)}</h3>
+            ${g.p.desc ? `<p>${esc(g.p.desc)}</p>` : ''}
+          </div>
+          <span class="gproj__meta">${meta}</span>
+        </header>
+        <div class="gproj__grid">${g.items.map((d) => tile(d, k++)).join('')}</div>
+      </article>`;
+    }).join('');
+    E.hidden = items.length > 0;
+    MW.hidden = groups.length <= shown;
+    if (!items.length) ET.textContent = current === 'all'
       ? "We're adding photos of our latest work. Want to see examples now? Call or text us."
       : `Photos of our ${label(current).toLowerCase()} projects are coming soon. Want to see examples now? Call or text us.`;
   };
@@ -79,7 +103,7 @@ document.getElementById('quoteForm').addEventListener('submit', (e) => {
   F.addEventListener('click', (e) => {
     const b = e.target.closest('.gfilter'); if (!b) return;
     F.querySelectorAll('.gfilter').forEach((x) => x.classList.toggle('active', x === b));
-    current = b.dataset.cat; shown = 9; render();
+    current = b.dataset.cat; shown = 3; render();
   });
 
   // Lightbox
@@ -119,7 +143,7 @@ document.getElementById('quoteForm').addEventListener('submit', (e) => {
     if (Math.abs(dx) > 50) step(dx < 0 ? 1 : -1);
   });
 
-  document.getElementById('gMore').addEventListener('click', () => { shown += 9; render(); });
+  document.getElementById('gMore').addEventListener('click', () => { shown += 3; render(); });
   render();
 })();
 
