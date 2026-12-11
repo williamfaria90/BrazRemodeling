@@ -9,6 +9,11 @@
 // { src: 'images/gallery/bath-01.jpg', cat: 'bathrooms', title: 'Walk-in shower – Sarasota' },
 // { src: 'images/gallery/kit-01-after.jpg', before: 'images/gallery/kit-01-before.jpg', cat: 'kitchens', title: 'Kitchen remodel' },
 window.GALLERY = [
+  // ---- Job 13: Master bathroom full remodel ----
+  { src: 'images/gallery/bath05-before-during-after.jpg', wide: true, project: 'bath05', cat: 'bathrooms', title: 'Master bathroom full remodel – before, during & after' },
+  { src: 'images/gallery/bath05-shower.jpg', project: 'bath05', cat: 'bathrooms', title: 'Walk-in shower – onyx-look accent wall, hex mosaic floor & bench' },
+  { src: 'images/gallery/bath05-niche.jpg', project: 'bath05', cat: 'bathrooms', title: 'Double shower niche with green hex mosaic' },
+
   // ---- Job 12: Mosaic tile backsplash ----
   { src: 'images/gallery/backsplash04.jpg', wide: true, project: 'backsplash04', cat: 'backsplash', title: 'Mosaic tile backsplash' },
 
@@ -58,6 +63,7 @@ window.GALLERY_PROJECTS = [
   { id: 'bath03',     cat: 'bathrooms', title: 'Master Bathroom – Double Walk-in Shower', desc: 'Garden tub and framed shower replaced by a double walk-in shower: large-format marble-look tile, hex mosaic floor, built-in bench, two rain showers and brushed gold fixtures.' },
   { id: 'kitchen01',  cat: 'kitchens',  title: 'Kitchen & Flooring Remodel', desc: 'Subfloor rebuilt, new wood-look flooring, white shaker cabinets, stainless appliances and tile backsplash.' },
   { id: 'closet01',   cat: 'closets',   title: 'Custom Walk-in Pantry',      desc: 'Built-in shelving, black base cabinets with brass hardware, a new countertop and a patterned tile backsplash.' },
+  { id: 'bath05',     cat: 'bathrooms', title: 'Master Bathroom – Full Remodel', desc: 'Pink garden tub and dated vanity replaced with a walk-in shower (onyx-look accent wall, hex mosaic floor, built-in bench and niches), a new double vanity with makeup desk, and wood-look flooring.' },
   { id: 'bath01',     cat: 'bathrooms', title: 'Tub-to-Shower Conversion',   desc: 'Old tub removed, full waterproofing, built-in niches, scallop tile walls, rain shower and sliding glass door.' },
   { id: 'bath04',     cat: 'bathrooms', title: 'Spa Bathroom – Freestanding Tub', desc: 'Pink herringbone feature wall, marble-look porcelain walls and floor, freestanding soaking tub with floor-mounted black faucet, LED-lit niche and black towel warmer.' },
   { id: 'fireplace01', cat: 'fireplaces', title: 'Fireplace Tile Surround', desc: 'Fireplace surround finished in arabesque glass mosaic tile with a metallic accent, a new electric fireplace insert and clean, finished edges.' },
