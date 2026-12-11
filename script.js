@@ -61,15 +61,31 @@ document.getElementById('quoteForm').addEventListener('submit', (e) => {
     return `<button class="gfilter${c.id === 'all' ? ' active' : ''}" role="tab" data-cat="${c.id}">${esc(c.label)}${n ? ` <span>${n}</span>` : ''}</button>`;
   }).join('');
 
-  const tile = (d, i) => `
+  const baMarkup = (d, cls = '') => `<div class="ba ${cls}"><img src="${esc(d.src)}" alt="After" loading="lazy" /><div class="ba__before"><img src="${esc(d.before)}" alt="Before" loading="lazy" /></div>
+         <span class="ba__line"></span><span class="ba__tag ba__tag--b">Before</span><span class="ba__tag ba__tag--a">After</span>
+         <input type="range" min="0" max="100" value="50" aria-label="Drag to compare before and after" /></div>`;
+  const tile = (d, i) => d.before ? `
+      <div class="gitem gitem--ba" data-i="${i}">
+        ${baMarkup(d, 'ba--tile')}
+        <span class="gitem__hint" aria-hidden="true">⇆ Drag to compare</span>
+        <button class="gitem__zoom" data-open="${i}" aria-label="Open full screen">⤢</button>
+        <span class="gitem__cap">${esc(d.title || '')}</span>
+      </div>` : `
       <button class="gitem${d.wide ? ' gitem--wide' : ''}${d.video ? ' gitem--video' : ''}" data-i="${i}" aria-label="Open ${esc(d.title || label(d.cat))}">
         ${d.video && !d.src
           ? `<video src="${esc(d.video)}#t=0.5" muted playsinline preload="metadata"></video>`
           : `<img src="${esc(d.src)}" alt="${esc(d.title || label(d.cat))}" loading="lazy" />`}
-        ${d.before ? '<span class="gitem__ba">Before / After</span>' : d.video ? '<span class="gitem__ba">▶ Video</span>' : ''}
-        ${d.video ? '<span class="gitem__play" aria-hidden="true"></span>' : ''}
+        ${d.video ? '<span class="gitem__ba">▶ Video</span><span class="gitem__play" aria-hidden="true"></span>' : ''}
         <span class="gitem__cap">${esc(d.title || '')}</span>
       </button>`;
+  const bindBA = (root) => root.querySelectorAll('.ba input').forEach((r) => {
+    const box = r.closest('.ba'), hint = box.parentElement.querySelector('.gitem__hint');
+    r.addEventListener('input', () => {
+      box.querySelector('.ba__before').style.clipPath = `inset(0 ${100 - r.value}% 0 0)`;
+      box.querySelector('.ba__line').style.left = r.value + '%';
+      if (hint) hint.style.opacity = 0;
+    });
+  });
 
   const render = () => {
     const items = current === 'all' ? data : data.filter((d) => d.cat === current);
@@ -93,6 +109,7 @@ document.getElementById('quoteForm').addEventListener('submit', (e) => {
         <div class="gproj__grid">${g.items.map((d) => tile(d, k++)).join('')}</div>
       </article>`;
     }).join('');
+    bindBA(G);
     E.hidden = items.length > 0;
     MW.hidden = groups.length <= shown;
     if (!items.length) ET.textContent = current === 'all'
@@ -113,22 +130,17 @@ document.getElementById('quoteForm').addEventListener('submit', (e) => {
     const d = list[idx]; if (!d) return;
     st.innerHTML = d.video
       ? `<video src="${esc(d.video)}" ${d.src ? `poster="${esc(d.src)}"` : ''} controls autoplay playsinline class="lb__video"></video>`
-      : d.before
-      ? `<div class="ba"><img src="${esc(d.src)}" alt="After" /><div class="ba__before"><img src="${esc(d.before)}" alt="Before" /></div>
-         <span class="ba__line"></span><span class="ba__tag ba__tag--b">Before</span><span class="ba__tag ba__tag--a">After</span>
-         <input type="range" min="0" max="100" value="50" aria-label="Compare before and after" /></div>`
-      : `<img src="${esc(d.src)}" alt="${esc(d.title || label(d.cat))}" />`;
+      : d.before ? baMarkup(d) : `<img src="${esc(d.src)}" alt="${esc(d.title || label(d.cat))}" />`;
     cap.innerHTML = `<small>${esc(label(d.cat))}</small>${esc(d.title || '')}`;
-    const r = st.querySelector('input');
-    if (r) r.addEventListener('input', () => {
-      st.querySelector('.ba__before').style.clipPath = `inset(0 ${100 - r.value}% 0 0)`;
-      st.querySelector('.ba__line').style.left = r.value + '%';
-    });
+    bindBA(st);
   };
   const open = (i) => { idx = i; show(); lb.hidden = false; document.body.style.overflow = 'hidden'; };
   const close = () => { st.innerHTML = ''; lb.hidden = true; document.body.style.overflow = ''; };
   const step = (n) => { idx = (idx + n + list.length) % list.length; show(); };
-  G.addEventListener('click', (e) => { const b = e.target.closest('.gitem'); if (b) open(+b.dataset.i); });
+  G.addEventListener('click', (e) => {
+    const z = e.target.closest('[data-open]'); if (z) { open(+z.dataset.open); return; }
+    const b = e.target.closest('button.gitem'); if (b) open(+b.dataset.i);
+  });
   document.getElementById('lbClose').onclick = close;
   document.getElementById('lbPrev').onclick = () => step(-1);
   document.getElementById('lbNext').onclick = () => step(1);

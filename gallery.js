@@ -11,19 +11,19 @@
 window.GALLERY = [
   // ---- Job 6: Master bathroom – double walk-in shower ----
   { src: 'images/gallery/bath03-before-after.jpg', wide: true, project: 'bath03', cat: 'bathrooms', title: 'Master bathroom – before & after' },
-  { src: 'images/gallery/bath03-after.jpg', before: 'images/gallery/bath03-before.jpg', project: 'bath03', cat: 'bathrooms', title: 'Tub & old shower to double walk-in shower – drag to compare' },
+  { src: 'images/gallery/bath03-after.jpg', before: 'images/gallery/bath03-before.jpg', project: 'bath03', cat: 'bathrooms', title: 'Tub & old shower to double walk-in shower' },
 
   // ---- Job 5: Custom walk-in pantry ----
   { src: 'images/gallery/closet01-before-during-after.jpg?v=2', wide: true, project: 'closet01', cat: 'closets', title: 'Custom walk-in pantry – before, during & after' },
 
   // ---- Job 4: Bathroom remodel – glass door, pebble shower floor, new vanity ----
   { src: 'images/gallery/bath02-before-after.jpg?v=2', wide: true, project: 'bath02', cat: 'bathrooms', title: 'Bathroom remodel – before & after' },
-  { src: 'images/gallery/bath02-after.jpg', before: 'images/gallery/bath02-before.jpg', project: 'bath02', cat: 'bathrooms', title: 'Shower with sliding glass door & pebble floor – drag to compare' },
+  { src: 'images/gallery/bath02-after.jpg', before: 'images/gallery/bath02-before.jpg', project: 'bath02', cat: 'bathrooms', title: 'Shower with sliding glass door & pebble floor' },
   { video: 'videos/bath02.mp4', src: 'images/gallery/bath02-video-poster.jpg', project: 'bath02', cat: 'bathrooms', title: 'Bathroom remodel – before & after video' },
 
   // ---- Job 3: Bathroom – tub-to-shower conversion ----
   { src: 'images/gallery/bath01-before-during-after.jpg?v=2', wide: true, project: 'bath01', cat: 'bathrooms', title: 'Bathroom remodel – before, during & after' },
-  { src: 'images/gallery/bath01-after.jpg', before: 'images/gallery/bath01-before-aligned.jpg', project: 'bath01', cat: 'bathrooms', title: 'Tub-to-shower conversion – drag to compare' },
+  { src: 'images/gallery/bath01-after.jpg', before: 'images/gallery/bath01-before-aligned.jpg', project: 'bath01', cat: 'bathrooms', title: 'Tub-to-shower conversion' },
   { video: 'videos/bath01.mp4', src: 'images/gallery/bath01-video-poster.jpg', project: 'bath01', cat: 'bathrooms', title: 'Bathroom remodel – video walkthrough' },
 
   // ---- Job 1: Kitchen & flooring remodel ----
