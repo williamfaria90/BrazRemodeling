@@ -14,6 +14,9 @@ window.GALLERY = [
   { src: 'images/gallery/kitchen01-after.jpg', cat: 'kitchens', title: 'New white shaker cabinets, stainless appliances & tile backsplash' },
   { src: 'images/gallery/kitchen01-during.jpg', cat: 'flooring', title: 'Subfloor rebuilt with new pressure-treated joists' },
   { src: 'images/gallery/kitchen01-before.jpg', cat: 'kitchens', title: 'Before – original kitchen & living area' },
+
+  // ---- Job 2: Interior painting ----
+  { video: 'videos/painting01.mp4', src: 'images/gallery/painting01-poster.jpg', cat: 'drywall', title: 'Interior painting – floors, stairs & railings fully protected' },
 ];
 
 window.GALLERY_CATEGORIES = [
