@@ -9,6 +9,9 @@
 // { src: 'images/gallery/bath-01.jpg', cat: 'bathrooms', title: 'Walk-in shower – Sarasota' },
 // { src: 'images/gallery/kit-01-after.jpg', before: 'images/gallery/kit-01-before.jpg', cat: 'kitchens', title: 'Kitchen remodel' },
 window.GALLERY = [
+  // ---- Job 8: Spa bathroom – freestanding tub ----
+  { src: 'images/gallery/bath04.jpg', wide: true, project: 'bath04', cat: 'bathrooms', title: 'Spa bathroom with freestanding tub' },
+
   // ---- Job 7: Fireplace tile surround ----
   { src: 'images/gallery/fireplace01.jpg', wide: true, project: 'fireplace01', cat: 'fireplaces', title: 'Fireplace tile surround – front & side views' },
 
@@ -39,6 +42,7 @@ window.GALLERY = [
 
 // Projects (newest first). Each photo/video above points to one with  project: 'id'
 window.GALLERY_PROJECTS = [
+  { id: 'bath04',     cat: 'bathrooms', title: 'Spa Bathroom – Freestanding Tub', desc: 'Pink herringbone feature wall, marble-look porcelain walls and floor, freestanding soaking tub with floor-mounted black faucet, LED-lit niche and black towel warmer.' },
   { id: 'fireplace01', cat: 'fireplaces', title: 'Fireplace Tile Surround', desc: 'Fireplace surround finished in arabesque glass mosaic tile with a metallic accent, a new electric fireplace insert and clean, finished edges.' },
   { id: 'bath03',     cat: 'bathrooms', title: 'Master Bathroom – Double Walk-in Shower', desc: 'Garden tub and framed shower replaced by a double walk-in shower: large-format marble-look tile, hex mosaic floor, built-in bench, two rain showers and brushed gold fixtures.' },
   { id: 'closet01',   cat: 'closets',   title: 'Custom Walk-in Pantry',      desc: 'Built-in shelving, black base cabinets with brass hardware, a new countertop and a patterned tile backsplash.' },
