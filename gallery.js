@@ -9,6 +9,10 @@
 // { src: 'images/gallery/bath-01.jpg', cat: 'bathrooms', title: 'Walk-in shower – Sarasota' },
 // { src: 'images/gallery/kit-01-after.jpg', before: 'images/gallery/kit-01-before.jpg', cat: 'kitchens', title: 'Kitchen remodel' },
 window.GALLERY = [
+  // ---- Job 6: Master bathroom – double walk-in shower ----
+  { src: 'images/gallery/bath03-before-after.jpg', wide: true, project: 'bath03', cat: 'bathrooms', title: 'Master bathroom – before & after' },
+  { src: 'images/gallery/bath03-after.jpg', before: 'images/gallery/bath03-before.jpg', project: 'bath03', cat: 'bathrooms', title: 'Tub & old shower to double walk-in shower – drag to compare' },
+
   // ---- Job 5: Custom walk-in pantry ----
   { src: 'images/gallery/closet01-before-during-after.jpg?v=2', wide: true, project: 'closet01', cat: 'closets', title: 'Custom walk-in pantry – before, during & after' },
 
@@ -32,6 +36,7 @@ window.GALLERY = [
 
 // Projects (newest first). Each photo/video above points to one with  project: 'id'
 window.GALLERY_PROJECTS = [
+  { id: 'bath03',     cat: 'bathrooms', title: 'Master Bathroom – Double Walk-in Shower', desc: 'Garden tub and framed shower replaced by a double walk-in shower: large-format marble-look tile, hex mosaic floor, built-in bench, two rain showers and brushed gold fixtures.' },
   { id: 'closet01',   cat: 'closets',   title: 'Custom Walk-in Pantry',      desc: 'Built-in shelving, black base cabinets with brass hardware, a new countertop and a patterned tile backsplash.' },
   { id: 'bath02',     cat: 'bathrooms', title: 'Bathroom Remodel',           desc: 'New shower with sliding glass door and pebble floor, wall panels, new vanity and LED mirror.' },
   { id: 'bath01',     cat: 'bathrooms', title: 'Tub-to-Shower Conversion',   desc: 'Old tub removed, full waterproofing, built-in niches, scallop tile walls, rain shower and sliding glass door.' },
