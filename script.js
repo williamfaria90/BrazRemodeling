@@ -123,4 +123,21 @@ document.getElementById('quoteForm').addEventListener('submit', (e) => {
   render();
 })();
 
+
+// ===== Hero slideshow =====
+(() => {
+  const slides = [...document.querySelectorAll('.hslide')], dots = document.getElementById('hDots');
+  if (slides.length < 2) return;
+  dots.innerHTML = slides.map((_, i) => `<span class="${i ? '' : 'on'}"></span>`).join('');
+  const ds = [...dots.children];
+  window.addEventListener('load', () => slides.forEach((sl) => { const im = sl.querySelector('img[data-src]'); if (im) { im.src = im.dataset.src; im.removeAttribute('data-src'); } }));
+  let i = 0;
+  const go = (n) => { slides[i].classList.remove('active'); ds[i].classList.remove('on'); i = (n + slides.length) % slides.length; slides[i].classList.add('active'); ds[i].classList.add('on'); };
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduce) setInterval(() => { if (!document.hidden) go(i + 1); }, 4800);
+  slides.forEach((sl) => sl.addEventListener('click', () => {
+    const b = document.querySelector(`.gfilter[data-cat="${sl.dataset.cat}"]`); if (b) b.click();
+  }));
+})();
+
 document.getElementById('year').textContent = new Date().getFullYear();

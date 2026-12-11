@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=26" />
+  <link rel="stylesheet" href="styles.css?v=27" />
 </head>
 <body>
 
@@ -82,7 +82,25 @@
 
         <div class="hero__visual reveal">
           <div class="hero__frame">
-            <img src="images/bathroom.jpg" alt="Modern bathroom remodel with glass shower, marble vanity and gold fixtures" />
+            <div class="hslides" id="hSlides">
+              <a href="#gallery" class="hslide active" data-cat="bathrooms" aria-label="See Bathroom Remodel project">
+                <img src="images/gallery/bath02-after.jpg" alt="Bathroom remodel with sliding glass shower door and pebble floor" />
+                <span class="hslide__tag">Bathroom Remodel</span>
+              </a>
+              <a href="#gallery" class="hslide" data-cat="closets" aria-label="See Walk-in Pantry project">
+                <img data-src="images/gallery/closet01-after.jpg" alt="Custom walk-in pantry with built-in shelving and patterned tile backsplash" />
+                <span class="hslide__tag">Walk-in Pantry</span>
+              </a>
+              <a href="#gallery" class="hslide" data-cat="kitchens" aria-label="See Kitchen Remodel project">
+                <img data-src="images/gallery/kitchen01-after.jpg" alt="Kitchen remodel with white shaker cabinets and stainless appliances" />
+                <span class="hslide__tag">Kitchen Remodel</span>
+              </a>
+              <a href="#gallery" class="hslide" data-cat="bathrooms" aria-label="See Tub-to-Shower project">
+                <img data-src="images/gallery/bath01-after.jpg" alt="Tub-to-shower conversion with scallop tile and glass door" />
+                <span class="hslide__tag">Tub-to-Shower</span>
+              </a>
+            </div>
+            <div class="hdots" id="hDots" aria-hidden="true"></div>
           </div>
           <div class="hero__badge">
             <img src="images/logo-mark.png" alt="" />
@@ -405,7 +423,7 @@
     <svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg>
   </a>
 
-  <script src="gallery.js?v=26"></script>
-  <script src="script.js?v=26"></script>
+  <script src="gallery.js?v=27"></script>
+  <script src="script.js?v=27"></script>
 </body>
 </html>
