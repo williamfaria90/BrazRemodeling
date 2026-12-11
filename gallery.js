@@ -11,7 +11,8 @@
 window.GALLERY = [
   // ---- Job 13: Master bathroom full remodel ----
   { src: 'images/gallery/bath05-before-during-after.jpg', wide: true, project: 'bath05', cat: 'bathrooms', title: 'Master bathroom full remodel – before, during & after' },
-  { src: 'images/gallery/bath05-shower.jpg', project: 'bath05', cat: 'bathrooms', title: 'Walk-in shower – onyx-look accent wall, hex mosaic floor & bench' },
+  { src: 'images/gallery/bath05-room-after.jpg', before: 'images/gallery/bath05-room-before.jpg', project: 'bath05', cat: 'bathrooms', title: 'Whole room – pink tub & old vanity to walk-in shower & double vanity' },
+  { src: 'images/gallery/bath05-shower-after.jpg', before: 'images/gallery/bath05-shower-during.jpg', project: 'bath05', cat: 'bathrooms', title: 'Shower – waterproofing stage to finished onyx-look tile & bench' },
   { src: 'images/gallery/bath05-niche.jpg', project: 'bath05', cat: 'bathrooms', title: 'Double shower niche with green hex mosaic' },
 
   // ---- Job 12: Mosaic tile backsplash ----

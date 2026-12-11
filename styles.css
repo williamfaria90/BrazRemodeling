@@ -578,3 +578,6 @@ a.contact__line:hover { border-color: var(--gold); }
   .brand__sub, .header.scrolled .brand__sub { font-size: .72rem; letter-spacing: .3em; }
   .hero__actions .btn { flex: 1; }
 }
+/* featured project image: always show whole image */
+.gproj__grid .gitem--wide img { width: 100%; height: auto !important; max-height: none !important; object-fit: contain !important; }
+.gitem--wide:hover img { transform: none !important; }
