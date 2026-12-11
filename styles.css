@@ -244,6 +244,22 @@ a { color: inherit; text-decoration: none; }
 .card p { color: var(--muted); font-size: .96rem; }
 
 
+
+/* ---------- Work in motion ---------- */
+.motion { background: radial-gradient(ellipse 60% 70% at 80% 50%, rgba(212,166,58,.12), transparent 65%), var(--black); }
+.motion__inner { display: grid; grid-template-columns: minmax(0,1.1fr) minmax(0,.9fr); gap: 60px; align-items: center; }
+.motion__lead { color: #bdbdbd; margin-bottom: 22px; max-width: 520px; }
+.motion__actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.motion__media { justify-self: center; }
+.motion__phone {
+  position: relative; width: min(340px, 78vw); aspect-ratio: 9/16; border-radius: 34px; overflow: hidden;
+  padding: 3px; background: var(--gold-grad); box-shadow: 0 40px 80px -30px rgba(0,0,0,.95), 0 0 70px -20px rgba(212,166,58,.55);
+}
+.motion__phone video { width: 100%; height: 100%; object-fit: cover; border-radius: 31px; display: block; background: #111; }
+.motion__sound { position: absolute; right: 14px; bottom: 14px; width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(212,166,58,.6); background: rgba(7,7,7,.75); color: var(--gold-light); font-size: 1.1rem; cursor: pointer; }
+.motion__sound:hover { background: var(--gold); color: #111; }
+@media (max-width: 860px) { .motion__inner { grid-template-columns: 1fr; gap: 40px; } .motion__text { text-align: left; } }
+
 /* ---------- Gallery ---------- */
 .ghead { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 40px; align-items: end; margin-bottom: 44px; }
 .ghead .section__title--left { margin-bottom: 12px; }

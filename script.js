@@ -178,4 +178,18 @@ document.getElementById('quoteForm').addEventListener('submit', (e) => {
   }));
 })();
 
+
+// ===== Reel: autoplay when visible =====
+(() => {
+  const v = document.getElementById('reelVideo'); if (!v) return;
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  new IntersectionObserver((es) => es.forEach((e) => {
+    if (e.isIntersecting && !reduce) { v.play().catch(() => {}); } else { v.pause(); }
+  }), { threshold: 0.35 }).observe(v);
+  document.getElementById('reelSound').addEventListener('click', () => {
+    if (v.requestFullscreen) v.requestFullscreen().catch(() => {}); else if (v.webkitEnterFullscreen) v.webkitEnterFullscreen();
+    v.play().catch(() => {});
+  });
+})();
+
 document.getElementById('year').textContent = new Date().getFullYear();
