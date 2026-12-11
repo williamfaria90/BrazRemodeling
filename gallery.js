@@ -1,6 +1,6 @@
 // ===== Braz Remodeling – Gallery data =====
 // Add one line per photo. Categories: bathrooms, kitchens, flooring, backsplash,
-// trim, drywall, outdoor, fireplaces
+// trim, closets, drywall, outdoor, fireplaces
 // Before/after: add  before: 'images/gallery/xxx-before.jpg'
 // Wide merged image (before/during/after): add  wide: true
 // Video: { video: 'videos/xxx.mp4', src: 'images/gallery/xxx-poster.jpg', cat: 'bathrooms', title: '...' }
@@ -36,6 +36,7 @@ window.GALLERY_CATEGORIES = [
   { id: 'flooring',   label: 'Tile & Flooring' },
   { id: 'backsplash', label: 'Backsplash' },
   { id: 'trim',       label: 'Trim & Doors' },
+  { id: 'closets',    label: 'Closets & Built-ins' },
   { id: 'drywall',    label: 'Drywall & Painting' },
   { id: 'outdoor',    label: 'Outdoor Living' },
   { id: 'fireplaces', label: 'Fireplaces' },
