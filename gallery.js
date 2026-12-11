@@ -8,6 +8,12 @@
 // { src: 'images/gallery/bath-01.jpg', cat: 'bathrooms', title: 'Walk-in shower – Sarasota' },
 // { src: 'images/gallery/kit-01-after.jpg', before: 'images/gallery/kit-01-before.jpg', cat: 'kitchens', title: 'Kitchen remodel' },
 window.GALLERY = [
+  // ---- Job 5: Custom walk-in pantry ----
+  { src: 'images/gallery/closet01-before-during-after.jpg', wide: true, cat: 'closets', title: 'Custom walk-in pantry – before, during & after' },
+  { src: 'images/gallery/closet01-after.jpg', cat: 'closets', title: 'Walk-in pantry – built-in shelving, black cabinets & patterned tile backsplash' },
+  { src: 'images/gallery/closet01-during.jpg', cat: 'closets', title: 'Built-in shelves installed, cabinets being finished' },
+  { src: 'images/gallery/closet01-before.jpg', cat: 'closets', title: 'Before – framing the base cabinets' },
+
   // ---- Job 4: Bathroom remodel – glass door, pebble shower floor, new vanity ----
   { src: 'images/gallery/bath02-before-after.jpg', wide: true, cat: 'bathrooms', title: 'Bathroom remodel – before & after' },
   { src: 'images/gallery/bath02-after.jpg', before: 'images/gallery/bath02-before.jpg', cat: 'bathrooms', title: 'Shower with sliding glass door & pebble floor – drag to compare' },
