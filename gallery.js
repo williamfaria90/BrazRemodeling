@@ -23,7 +23,6 @@ window.GALLERY = [
   { src: 'images/gallery/kitchen01-before-during-after.jpg', wide: true, cat: 'kitchens', title: 'Kitchen & flooring remodel – before, during & after' },
   { video: 'videos/kitchen01-after.mp4?v=2', src: 'images/gallery/kitchen01-video-poster.jpg', cat: 'kitchens', title: 'Kitchen & flooring remodel – video walkthrough' },
   { src: 'images/gallery/kitchen01-after.jpg', cat: 'kitchens', title: 'New white shaker cabinets, stainless appliances & tile backsplash' },
-  { src: 'images/gallery/kitchen01-during.jpg', cat: 'flooring', title: 'Subfloor rebuilt with new pressure-treated joists' },
   { src: 'images/gallery/kitchen01-before.jpg', cat: 'kitchens', title: 'Before – original kitchen & living area' },
 
   // ---- Job 2: Interior painting ----
