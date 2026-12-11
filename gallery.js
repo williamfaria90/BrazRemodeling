@@ -8,6 +8,11 @@
 // { src: 'images/gallery/bath-01.jpg', cat: 'bathrooms', title: 'Walk-in shower – Sarasota' },
 // { src: 'images/gallery/kit-01-after.jpg', before: 'images/gallery/kit-01-before.jpg', cat: 'kitchens', title: 'Kitchen remodel' },
 window.GALLERY = [
+  // ---- Job 4: Bathroom remodel – glass door, pebble shower floor, new vanity ----
+  { src: 'images/gallery/bath02-before-after.jpg', wide: true, cat: 'bathrooms', title: 'Bathroom remodel – before & after' },
+  { src: 'images/gallery/bath02-after.jpg', before: 'images/gallery/bath02-before.jpg', cat: 'bathrooms', title: 'Shower with sliding glass door & pebble floor – drag to compare' },
+  { video: 'videos/bath02.mp4', src: 'images/gallery/bath02-video-poster.jpg', cat: 'bathrooms', title: 'Bathroom remodel – before & after video' },
+
   // ---- Job 3: Bathroom – tub-to-shower conversion ----
   { src: 'images/gallery/bath01-before-during-after.jpg', wide: true, cat: 'bathrooms', title: 'Bathroom remodel – before, during & after' },
   { src: 'images/gallery/bath01-after.jpg', before: 'images/gallery/bath01-before-aligned.jpg', cat: 'bathrooms', title: 'Tub-to-shower conversion – drag to compare' },
