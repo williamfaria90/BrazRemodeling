@@ -3,7 +3,7 @@
 // trim, closets, drywall, outdoor, fireplaces
 // Before/after: add  before: 'images/gallery/xxx-before.jpg'
 // Wide merged image (before/during/after): add  wide: true
-// Video: { video: 'videos/xxx.mp4?v=2', src: 'images/gallery/xxx-poster.jpg', cat: 'bathrooms', title: '...' }
+// Video: { video: 'videos/xxx.mp4?v=3', src: 'images/gallery/xxx-poster.jpg', cat: 'bathrooms', title: '...' }
 // Project: add  project: 'id'  and list the project in GALLERY_PROJECTS below
 // Example:
 // { src: 'images/gallery/bath-01.jpg', cat: 'bathrooms', title: 'Walk-in shower – Sarasota' },
@@ -11,10 +11,10 @@
 window.GALLERY = [
   // ---- Job 16: Tub & shower remodel (cement board to finished tile) ----
   { src: 'images/gallery/bath06-after.jpg', before: 'images/gallery/bath06-before.jpg', project: 'bath06', cat: 'bathrooms', title: 'Cement board to finished tile' },
-  { video: 'videos/bath06.mp4?v=2', src: 'images/gallery/bath06-video-poster.jpg', project: 'bath06', cat: 'bathrooms', title: 'Tub & shower remodel – video' },
+  { video: 'videos/bath06.mp4?v=3', src: 'images/gallery/bath06-video-poster.jpg', project: 'bath06', cat: 'bathrooms', title: 'Tub & shower remodel – video' },
 
   // ---- Job 15: Outdoor fireplace & TV media wall ----
-  { video: 'videos/fireplace02.mp4?v=2', src: 'images/gallery/fireplace02-poster.jpg', project: 'fireplace02', cat: 'fireplaces', title: 'Outdoor fireplace & media wall – video' },
+  { video: 'videos/fireplace02.mp4?v=3', src: 'images/gallery/fireplace02-poster.jpg', project: 'fireplace02', cat: 'fireplaces', title: 'Outdoor fireplace & media wall – video' },
 
   // ---- Job 14: Tile flooring (from highlights reel) ----
   { src: 'images/gallery/flooring01.jpg?v=2', wide: true, project: 'flooring01', cat: 'flooring', title: 'Tile flooring – balcony & terrace' },
@@ -54,19 +54,19 @@ window.GALLERY = [
   // ---- Job 4: Bathroom remodel – glass door, pebble shower floor, new vanity ----
   { src: 'images/gallery/bath02-before-after.jpg?v=2', wide: true, project: 'bath02', cat: 'bathrooms', title: 'Bathroom remodel – before & after' },
   { src: 'images/gallery/bath02-after.jpg', before: 'images/gallery/bath02-before.jpg', project: 'bath02', cat: 'bathrooms', title: 'Shower with sliding glass door & pebble floor' },
-  { video: 'videos/bath02.mp4?v=2', src: 'images/gallery/bath02-video-poster.jpg', project: 'bath02', cat: 'bathrooms', title: 'Bathroom remodel – before & after video' },
+  { video: 'videos/bath02.mp4?v=3', src: 'images/gallery/bath02-video-poster.jpg', project: 'bath02', cat: 'bathrooms', title: 'Bathroom remodel – before & after video' },
 
   // ---- Job 3: Bathroom – tub-to-shower conversion ----
   { src: 'images/gallery/bath01-before-during-after.jpg?v=2', wide: true, project: 'bath01', cat: 'bathrooms', title: 'Bathroom remodel – before, during & after' },
   { src: 'images/gallery/bath01-after.jpg', before: 'images/gallery/bath01-before-aligned.jpg', project: 'bath01', cat: 'bathrooms', title: 'Tub-to-shower conversion' },
-  { video: 'videos/bath01.mp4?v=2', src: 'images/gallery/bath01-video-poster.jpg', project: 'bath01', cat: 'bathrooms', title: 'Bathroom remodel – video walkthrough' },
+  { video: 'videos/bath01.mp4?v=3', src: 'images/gallery/bath01-video-poster.jpg', project: 'bath01', cat: 'bathrooms', title: 'Bathroom remodel – video walkthrough' },
 
   // ---- Job 1: Kitchen & flooring remodel ----
   { src: 'images/gallery/kitchen01-before-during-after.jpg?v=2', wide: true, project: 'kitchen01', cat: 'kitchens', title: 'Kitchen & flooring remodel – before, during & after' },
-  { video: 'videos/kitchen01-after.mp4?v=2', src: 'images/gallery/kitchen01-video-poster.jpg', project: 'kitchen01', cat: 'kitchens', title: 'Kitchen & flooring remodel – video walkthrough' },
+  { video: 'videos/kitchen01-after.mp4?v=3', src: 'images/gallery/kitchen01-video-poster.jpg', project: 'kitchen01', cat: 'kitchens', title: 'Kitchen & flooring remodel – video walkthrough' },
 
   // ---- Job 2: Interior painting ----
-  { video: 'videos/painting01.mp4?v=2', src: 'images/gallery/painting01-poster.jpg', project: 'painting01', cat: 'drywall', title: 'Interior painting – floors, stairs & railings fully protected' },
+  { video: 'videos/painting01.mp4?v=3', src: 'images/gallery/painting01-poster.jpg', project: 'painting01', cat: 'drywall', title: 'Interior painting – floors, stairs & railings fully protected' },
 ];
 
 // Projects (newest first). Each photo/video above points to one with  project: 'id'
