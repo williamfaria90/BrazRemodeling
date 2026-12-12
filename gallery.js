@@ -11,6 +11,7 @@
 window.GALLERY = [
   // ---- Job 14: Tile flooring (from highlights reel) ----
   { src: 'images/gallery/flooring01.jpg?v=2', wide: true, project: 'flooring01', cat: 'flooring', title: 'Tile flooring – balcony & terrace' },
+  { src: 'images/gallery/flooring01-floor-after.jpg', before: 'images/gallery/flooring01-floor-before.jpg', project: 'flooring01', cat: 'flooring', title: 'Floor prep to polished large-format porcelain' },
 
   // ---- Job 13: Master bathroom full remodel ----
   { src: 'images/gallery/bath05-before-during-after.jpg', wide: true, project: 'bath05', cat: 'bathrooms', title: 'Master bathroom full remodel – before, during & after' },
