@@ -9,6 +9,10 @@
 // { src: 'images/gallery/bath-01.jpg', cat: 'bathrooms', title: 'Walk-in shower – Sarasota' },
 // { src: 'images/gallery/kit-01-after.jpg', before: 'images/gallery/kit-01-before.jpg', cat: 'kitchens', title: 'Kitchen remodel' },
 window.GALLERY = [
+  // ---- Job 16: Tub & shower remodel (cement board to finished tile) ----
+  { src: 'images/gallery/bath06-after.jpg', before: 'images/gallery/bath06-before.jpg', project: 'bath06', cat: 'bathrooms', title: 'Cement board to finished tile – drag to compare' },
+  { video: 'videos/bath06.mp4', src: 'images/gallery/bath06-video-poster.jpg', project: 'bath06', cat: 'bathrooms', title: 'Tub & shower remodel – video' },
+
   // ---- Job 15: Outdoor fireplace & TV media wall ----
   { video: 'videos/fireplace02.mp4', src: 'images/gallery/fireplace02-poster.jpg', project: 'fireplace02', cat: 'fireplaces', title: 'Outdoor fireplace & media wall – video' },
 
@@ -69,6 +73,7 @@ window.GALLERY = [
 window.GALLERY_PROJECTS = [
   // Display order = order below (best first)
   { id: 'bath03',     cat: 'bathrooms', title: 'Master Bathroom – Double Walk-in Shower', desc: 'Garden tub and framed shower replaced by a double walk-in shower: large-format marble-look tile, hex mosaic floor, built-in bench, two rain showers and brushed gold fixtures.' },
+  { id: 'bath06', cat: 'bathrooms', title: 'Tub & Shower Remodel', desc: 'Tub surround taken from bare cement board to vertical handmade-look tile with matte black fixtures — clean lines, crisp grout and a bright, modern finish.' },
   { id: 'kitchen01',  cat: 'kitchens',  title: 'Kitchen & Flooring Remodel', desc: 'Subfloor rebuilt, new wood-look flooring, white shaker cabinets, stainless appliances and tile backsplash.' },
   { id: 'closet01',   cat: 'closets',   title: 'Custom Walk-in Pantry',      desc: 'Built-in shelving, black base cabinets with brass hardware, a new countertop and a patterned tile backsplash.' },
   { id: 'bath05',     cat: 'bathrooms', title: 'Master Bathroom – Full Remodel', desc: 'Pink garden tub and dated vanity replaced with a walk-in shower (onyx-look accent wall, hex mosaic floor, built-in bench and niches), a new double vanity with makeup desk, and wood-look flooring.' },
