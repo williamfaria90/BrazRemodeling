@@ -195,10 +195,13 @@ document.querySelectorAll('.reveal').forEach((el, i) => {
 (() => {
   const v = document.getElementById('reelVideo'); if (!v) return;
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const exitFs = () => { if (!document.fullscreenElement) v.muted = true; };
+  document.addEventListener('fullscreenchange', exitFs); v.addEventListener('webkitendfullscreen', () => { v.muted = true; });
   new IntersectionObserver((es) => es.forEach((e) => {
     if (e.isIntersecting && !reduce) { v.play().catch(() => {}); } else { v.pause(); }
   }), { threshold: 0.35 }).observe(v);
   document.getElementById('reelSound').addEventListener('click', () => {
+    v.muted = false; v.currentTime = 0;
     if (v.requestFullscreen) v.requestFullscreen().catch(() => {}); else if (v.webkitEnterFullscreen) v.webkitEnterFullscreen();
     v.play().catch(() => {});
   });
