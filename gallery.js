@@ -10,7 +10,6 @@
 // { src: 'images/gallery/kit-01-after.jpg', before: 'images/gallery/kit-01-before.jpg', cat: 'kitchens', title: 'Kitchen remodel' },
 window.GALLERY = [
   // ---- Job 15: Outdoor fireplace & TV media wall ----
-  { src: 'images/gallery/fireplace02.jpg', wide: true, project: 'fireplace02', cat: 'fireplaces', title: 'Outdoor fireplace & TV media wall' },
   { video: 'videos/fireplace02.mp4', src: 'images/gallery/fireplace02-poster.jpg', project: 'fireplace02', cat: 'fireplaces', title: 'Outdoor fireplace & media wall – video' },
 
   // ---- Job 14: Tile flooring (from highlights reel) ----
