@@ -490,6 +490,12 @@ a.contact__line:hover { border-color: var(--gold); }
 .contact__truck { margin: 26px 0 0; border-radius: 16px; overflow: hidden; border: 1px solid rgba(212,166,58,.3); background: #111; }
 .contact__truck img { width: 100%; aspect-ratio: 16/9; object-fit: cover; object-position: 40% 60%; }
 .contact__truck figcaption { padding: 12px 16px; color: var(--gold-light); font-family: var(--head); font-weight: 600; font-size: .9rem; }
+
+.areas { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: -2px 0 16px; }
+.areas li { font-family: var(--head); font-size: .8rem; font-weight: 600; color: var(--gold-light); border: 1px solid rgba(212,166,58,.4); background: rgba(212,166,58,.06); padding: 7px 13px; border-radius: 999px; }
+.areas li:last-child { color: var(--muted); border-color: var(--line); background: none; }
+.form .btn svg { width: 20px; height: 20px; fill: currentColor; }
+.form .btn--ghost { margin-top: -4px; }
 .form {
   background: linear-gradient(180deg, #151515, #0d0d0d); border: 1px solid rgba(212,166,58,.25);
   border-radius: 22px; padding: 38px; display: grid; gap: 16px;

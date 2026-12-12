@@ -28,18 +28,26 @@ document.querySelectorAll('.reveal').forEach((el, i) => {
   io.observe(el);
 });
 
-// Quote form -> SMS
-document.getElementById('quoteForm').addEventListener('submit', (e) => {
-  e.preventDefault();
-  const f = new FormData(e.target);
-  const msg =
-    `Hi Braz Remodeling! I'd like a quote.\n` +
-    `Name: ${f.get('name')}\nPhone: ${f.get('phone')}\n` +
-    `Service: ${f.get('service')}\nCity: ${f.get('city') || '-'}\n` +
-    `Details: ${f.get('message') || '-'}`;
-  const sep = /iPhone|iPad|iPod/i.test(navigator.userAgent) ? '&' : '?';
-  window.location.href = `sms:+12679049949${sep}body=${encodeURIComponent(msg)}`;
-});
+// Quote form -> WhatsApp or SMS
+(() => {
+  const form = document.getElementById('quoteForm'); let via = 'whatsapp';
+  form.querySelectorAll('[data-send]').forEach((b) => b.addEventListener('click', () => { via = b.dataset.send; }));
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const f = new FormData(form);
+    const msg =
+      `Hi Braz Remodeling! I'd like a quote.\n` +
+      `Name: ${f.get('name')}\nPhone: ${f.get('phone')}\n` +
+      `Service: ${f.get('service')}\nCity: ${f.get('city') || '-'}\n` +
+      `Details: ${f.get('message') || '-'}`;
+    if (via === 'sms') {
+      const sep = /iPhone|iPad|iPod/i.test(navigator.userAgent) ? '&' : '?';
+      window.location.href = `sms:+12679049949${sep}body=${encodeURIComponent(msg)}`;
+    } else {
+      window.open(`https://wa.me/12679049949?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+    }
+  });
+})();
 
 
 // ===== Gallery =====
