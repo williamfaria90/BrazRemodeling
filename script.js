@@ -1,6 +1,10 @@
 // Header on scroll
 const header = document.querySelector('.header');
-const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 30);
+const fab = document.querySelector('.fab');
+const onScroll = () => {
+  header.classList.toggle('scrolled', window.scrollY > 30);
+  if (fab) fab.classList.toggle('show', window.scrollY > window.innerHeight * 0.9);
+};
 window.addEventListener('scroll', onScroll, { passive: true });
 onScroll();
 

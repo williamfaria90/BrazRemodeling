@@ -10,7 +10,7 @@
 // { src: 'images/gallery/kit-01-after.jpg', before: 'images/gallery/kit-01-before.jpg', cat: 'kitchens', title: 'Kitchen remodel' },
 window.GALLERY = [
   // ---- Job 16: Tub & shower remodel (cement board to finished tile) ----
-  { src: 'images/gallery/bath06-after.jpg', before: 'images/gallery/bath06-before.jpg', project: 'bath06', cat: 'bathrooms', title: 'Cement board to finished tile – drag to compare' },
+  { src: 'images/gallery/bath06-after.jpg', before: 'images/gallery/bath06-before.jpg', project: 'bath06', cat: 'bathrooms', title: 'Cement board to finished tile' },
   { video: 'videos/bath06.mp4', src: 'images/gallery/bath06-video-poster.jpg', project: 'bath06', cat: 'bathrooms', title: 'Tub & shower remodel – video' },
 
   // ---- Job 15: Outdoor fireplace & TV media wall ----

@@ -608,3 +608,35 @@ a.contact__line:hover { border-color: var(--gold); }
 /* featured project image: always show whole image */
 .gproj__grid .gitem--wide img { width: 100%; height: auto !important; max-height: none !important; object-fit: contain !important; }
 .gitem--wide:hover img { transform: none !important; }
+
+/* ===== Final polish ===== */
+/* Gallery: centered tiles under the featured image */
+.gproj__grid { display: flex; flex-wrap: wrap; justify-content: center; }
+.gproj__grid .gitem { flex: 0 1 calc((100% - 28px) / 3); }
+.gproj__grid .gitem--wide { flex-basis: 100%; }
+.gitem__hint { top: auto; bottom: 62px; transform: translateX(-50%); }
+/* FAB appears after the hero so it never covers the main buttons */
+.fab { opacity: 0; pointer-events: none; transition: opacity .35s; }
+.fab.show { opacity: 1; pointer-events: auto; }
+/* Owner tag sits on the frame edge so the photo stays clear */
+.owner-tag { bottom: -22px; }
+@media (max-width: 760px) {
+  .gproj__grid .gitem { flex-basis: calc((100% - 10px) / 2); }
+  .gproj__grid .gitem--ba { flex-basis: 100%; aspect-ratio: 4/5; }
+  .gproj__grid .gitem--wide { flex-basis: 100%; }
+  .gitem--ba .gitem__cap { font-size: .88rem; }
+}
+@media (max-width: 560px) {
+  .hero__title { font-size: 1.5rem; }
+  .hero__content .eyebrow { letter-spacing: .14em; font-size: .7rem; }
+  .hero__content .eyebrow__line { display: none; }
+  .hero__badge { left: -8px; bottom: 70px; padding: 10px 14px 10px 10px; gap: 10px; }
+  .hero__badge img { width: 34px; }
+  .hero__badge strong { font-size: .85rem; } .hero__badge span { font-size: .75rem; }
+  .card { display: grid; grid-template-columns: 52px 1fr; column-gap: 16px; align-items: center; padding: 22px 20px; }
+  .card__icon { width: 52px; height: 52px; margin-bottom: 0; border-radius: 14px; }
+  .card__icon svg { width: 28px; height: 28px; }
+  .card h3 { margin-bottom: 0; font-size: 1.1rem; }
+  .card p { grid-column: 1 / -1; margin-top: 14px; font-size: .93rem; }
+  .owner-tag { left: 10px; bottom: -18px; }
+}
