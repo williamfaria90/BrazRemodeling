@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=53" />
+  <link rel="stylesheet" href="styles.css?v=54" />
 </head>
 <body>
 
@@ -51,35 +51,77 @@
 
   <main>
     <!-- ===== HERO ===== -->
-    <section class="hero2">
-      <div class="hero2__panel">
-        <div class="hero2__content reveal">
-          <p class="hero2__kicker">Residential Remodeling · Sarasota, FL</p>
-          <h1 class="hero2__title">Transform Your Home <span class="text-gold">With Quality and Confidence</span></h1>
-          <p class="hero2__lead">Complete remodeling for bathrooms, kitchens, flooring and more. Professional work, beautiful finishes and on-time delivery.</p>
-          <div class="hero2__actions">
-            <a href="#contact" class="btn btn--gold btn--lg">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2V2h-2v2H9V2H7zm12 8v10H5V10h14z"/></svg>
-              Request a Free Estimate
+    <section class="hero">
+      <div class="hero__glow"></div>
+      <div class="container hero__inner">
+        <div class="hero__content reveal">
+          <h1 class="hero__brand">
+            <img src="images/logo-full.png" alt="Braz Remodeling" class="hero__logo" />
+          </h1>
+          <p class="hero__title">
+            Complete Home <span class="text-gold">Remodeling</span> &amp; <span class="text-silver">Renovation</span>
+          </p>
+          <p class="eyebrow"><span class="eyebrow__line"></span>Sarasota, FL &amp; Surrounding Areas</p>
+          <p class="hero__lead">
+            From luxury bathrooms and modern kitchens to flooring, drywall and paint —
+            Braz Remodeling turns your house into the home you've been picturing, with
+            craftsmanship you can see in every detail.
+          </p>
+          <div class="hero__actions">
+            <a href="#contact" class="btn btn--gold btn--lg">Get Your Quote</a>
+            <a href="tel:+12679049949" class="btn btn--ghost btn--lg">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg>
+              Call Now
             </a>
-            <a href="tel:+12679049949" class="btn btn--ghost btn--lg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg> Call Now</a>
           </div>
           <a href="#reviews" class="hero__rating"><span class="rating__stars">★★★★★</span> <strong>5.0</strong> on Google · 31 reviews</a>
+          <ul class="hero__chips">
+            <li>Bathrooms</li><li>Kitchens</li><li>Flooring</li><li>Outdoor Living</li>
+          </ul>
         </div>
-      </div>
-      <a href="#gallery" class="hero2__media" aria-label="See our bathroom projects" data-cat="bathrooms">
-        <img src="images/hero-bath.jpg" alt="Master bathroom with double walk-in shower, marble-look tile and brushed gold fixtures" fetchpriority="high" />
-        <span class="hero2__tag">Master Bathroom · Double Walk-in Shower</span>
-      </a>
-    </section>
 
-    <!-- ===== VALUES BAR ===== -->
-    <section class="values" aria-label="Why choose Braz Remodeling">
-      <div class="container values__grid">
-        <div class="value"><svg viewBox="0 0 48 48"><circle cx="24" cy="19" r="11"/><path d="M24 12l2.2 4.5 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5-3.6-3.5 5-.7z"/><path d="M17 28l-4 14 6-3 3 5 2-9M31 28l4 14-6-3-3 5-2-9"/></svg><div><strong>Quality</strong><span>Professional finishes</span></div></div>
-        <div class="value"><svg viewBox="0 0 48 48"><path d="M4 22l8-8 8 4 6-4 8 6 10-6"/><path d="M12 14v14l10 8c2 1.5 4 1 5-1l7-6c1.5-1.5 1-3.5-.5-4.5L27 19"/><path d="M20 30l4 3M24 27l4 3"/></svg><div><strong>Reliability</strong><span>Honest and transparent</span></div></div>
-        <div class="value"><svg viewBox="0 0 48 48"><rect x="6" y="9" width="36" height="33" rx="3"/><path d="M6 18h36M15 5v8M33 5v8"/><path d="M17 30l5 5 9-10"/></svg><div><strong>On Time</strong><span>Respect for your schedule</span></div></div>
-        <div class="value"><svg viewBox="0 0 48 48"><path d="M24 4l16 6v12c0 10-7 18-16 22C15 40 8 32 8 22V10z"/><path d="M17 24l5 5 10-11"/></svg><div><strong>Satisfaction</strong><span>5.0 on Google · 31 reviews</span></div></div>
+        <div class="hero__visual reveal">
+          <div class="hero__frame">
+            <div class="hslides" id="hSlides">
+              <a href="#gallery" class="hslide active" data-cat="bathrooms" aria-label="See Master Bathroom project">
+                <img src="images/gallery/bath03-after.jpg" alt="Master bathroom with double walk-in shower, marble-look tile and gold fixtures" />
+                <span class="hslide__tag">Master Bathroom</span>
+              </a>
+              <a href="#gallery" class="hslide" data-cat="closets" aria-label="See Walk-in Pantry project">
+                <img data-src="images/gallery/closet01-after.jpg" alt="Custom walk-in pantry with built-in shelving and patterned tile backsplash" />
+                <span class="hslide__tag">Walk-in Pantry</span>
+              </a>
+              <a href="#gallery" class="hslide" data-cat="bathrooms" aria-label="See bathroom projects">
+                <img data-src="images/gallery/detail-mosaic-hero.jpg" alt="Shower with glass mosaic accent stripe, white subway tile and chrome fixtures" />
+                <span class="hslide__tag">Glass Mosaic Accent</span>
+              </a>
+              <a href="#gallery" class="hslide" data-cat="bathrooms" aria-label="See Spa Bathroom project">
+                <img data-src="images/gallery/bath04-hero.jpg" alt="Spa bathroom with pink herringbone tile and freestanding tub" />
+                <span class="hslide__tag">Spa Bathroom</span>
+              </a>
+              <a href="#gallery" class="hslide" data-cat="fireplaces" aria-label="See Fireplace project">
+                <img data-src="images/gallery/fireplace01-hero.jpg?v=3" alt="Fireplace surround in arabesque glass mosaic tile" />
+                <span class="hslide__tag">Fireplace</span>
+              </a>
+              <a href="#gallery" class="hslide" data-cat="kitchens" aria-label="See Kitchen Remodel project">
+                <img data-src="images/gallery/kitchen01-after.jpg" alt="Kitchen remodel with white shaker cabinets and stainless appliances" />
+                <span class="hslide__tag">Kitchen Remodel</span>
+              </a>
+              <a href="#gallery" class="hslide" data-cat="bathrooms" aria-label="See Shower Detail project">
+                <img data-src="images/gallery/detail-niche-hero.jpg" alt="Shower detail with marble-look tile, gold-trimmed niche and brushed gold fixtures" />
+                <span class="hslide__tag">Shower Detail</span>
+              </a>
+            </div>
+            <div class="hdots" id="hDots" aria-hidden="true"></div>
+          </div>
+          <div class="hero__badge">
+            <img src="images/logo-mark.png" alt="" />
+            <div>
+              <strong>Built to impress.</strong>
+              <span>Made to last.</span>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -426,7 +468,7 @@
     <svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg>
   </a>
 
-  <script src="gallery.js?v=53"></script>
-  <script src="script.js?v=53"></script>
+  <script src="gallery.js?v=54"></script>
+  <script src="script.js?v=54"></script>
 </body>
 </html>

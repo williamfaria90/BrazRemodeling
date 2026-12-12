@@ -179,9 +179,6 @@ document.getElementById('quoteForm').addEventListener('submit', (e) => {
 })();
 
 
-// hero image -> bathroom projects
-document.querySelector('.hero2__media')?.addEventListener('click', () => { const b = document.querySelector('.gfilter[data-cat="bathrooms"]'); if (b) b.click(); });
-
 // ===== Reel: autoplay when visible =====
 (() => {
   const v = document.getElementById('reelVideo'); if (!v) return;
