@@ -9,6 +9,10 @@
 // { src: 'images/gallery/bath-01.jpg', cat: 'bathrooms', title: 'Walk-in shower – Sarasota' },
 // { src: 'images/gallery/kit-01-after.jpg', before: 'images/gallery/kit-01-before.jpg', cat: 'kitchens', title: 'Kitchen remodel' },
 window.GALLERY = [
+  // ---- Job 15: Outdoor fireplace & TV media wall ----
+  { src: 'images/gallery/fireplace02.jpg', wide: true, project: 'fireplace02', cat: 'fireplaces', title: 'Outdoor fireplace & TV media wall' },
+  { video: 'videos/fireplace02.mp4', src: 'images/gallery/fireplace02-poster.jpg', project: 'fireplace02', cat: 'fireplaces', title: 'Outdoor fireplace & media wall – video' },
+
   // ---- Job 14: Tile flooring (from highlights reel) ----
   { src: 'images/gallery/flooring01.jpg?v=2', wide: true, project: 'flooring01', cat: 'flooring', title: 'Tile flooring – balcony & terrace' },
   { src: 'images/gallery/flooring01-floor-after.jpg', before: 'images/gallery/flooring01-floor-before.jpg', project: 'flooring01', cat: 'flooring', title: 'Floor prep to polished large-format porcelain' },
@@ -72,6 +76,7 @@ window.GALLERY_PROJECTS = [
   { id: 'flooring01', cat: 'flooring',  title: 'Tile Flooring', desc: 'Large-format porcelain on balconies and terraces — level, clean and built for Florida living.' },
   { id: 'bath01',     cat: 'bathrooms', title: 'Tub-to-Shower Conversion',   desc: 'Old tub removed, full waterproofing, built-in niches, scallop tile walls, rain shower and sliding glass door.' },
   { id: 'bath04',     cat: 'bathrooms', title: 'Spa Bathroom – Freestanding Tub', desc: 'Pink herringbone feature wall, marble-look porcelain walls and floor, freestanding soaking tub with floor-mounted black faucet, LED-lit niche and black towel warmer.' },
+  { id: 'fireplace02', cat: 'fireplaces', title: 'Outdoor Fireplace & TV Media Wall', desc: 'Custom media wall on a screened lanai: dark large-format tile, stacked stone sides, recessed TV and a linear electric fireplace.' },
   { id: 'fireplace01', cat: 'fireplaces', title: 'Fireplace Tile Surround', desc: 'Fireplace surround finished in arabesque glass mosaic tile with a metallic accent, a new electric fireplace insert and clean, finished edges.' },
   { id: 'bath02',     cat: 'bathrooms', title: 'Bathroom Remodel',           desc: 'New shower with sliding glass door and pebble floor, wall panels, new vanity and LED mirror.' },
   { id: 'backsplash04', cat: 'backsplash', title: 'Mosaic Tile Backsplash', desc: 'Vertical linear mosaic in glass and stone tones behind the cooktop, with under-cabinet lighting and outlet strips for a clean, uninterrupted wall.' },
