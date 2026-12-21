@@ -640,3 +640,15 @@ a.contact__line:hover { border-color: var(--gold); }
   .card p { grid-column: 1 / -1; margin-top: 14px; font-size: .93rem; }
   .owner-tag { left: 10px; bottom: -18px; }
 }
+
+/* ===== Phone hero: project photo first, logo only in the header ===== */
+@media (max-width: 760px) {
+  .hero { padding: 132px 0 64px; }
+  .hero__inner { gap: 52px; }
+  .hero__visual { order: -1; max-width: 460px; }
+  .hero__frame { border-radius: 150px 150px var(--radius) var(--radius); }
+  .hslides { aspect-ratio: 1 / 1; border-radius: 148px 148px 16px 16px; }
+  .hero__badge { display: none; }
+  .hero__brand { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); }
+  .hero__lead { margin-bottom: 28px; }
+}
